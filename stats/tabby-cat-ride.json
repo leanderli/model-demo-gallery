@@ -1,0 +1,102 @@
+{
+  "provider": "zai-coding-cn",
+  "model": "glm-5.4",
+  "source": "DSH local session log",
+  "unit": "tokens",
+  "definitions": {
+    "uncached_input": "未命中上下文缓存的输入 token",
+    "cache_read": "命中上下文缓存的输入 token",
+    "output": "模型输出 token（含思考）",
+    "total": "未缓存输入 + 缓存读取 + 输出",
+    "llm_minutes": "各步模型响应时间之和",
+    "wall_minutes": "该轮从开始到结束的实际时长"
+  },
+  "session": "session-e45a53cc-3099-4418-8f5a-ab9685defc31",
+  "generation_turn": 1,
+  "generation": {
+    "steps": 27,
+    "tool_calls": 54,
+    "retries": 2,
+    "uncached_input": 141008,
+    "cache_read": 2718144,
+    "output": 103238,
+    "total": 2962390,
+    "llm_minutes": 41.5,
+    "tool_minutes": 2.5,
+    "wall_minutes": 44.1
+  },
+  "session_totals_snapshot": {
+    "note": "截至第 5 轮进行中（写入索引徽章那一轮）",
+    "turns": 5,
+    "steps": 76,
+    "tool_calls": 112,
+    "uncached_input": 199908,
+    "cache_read": 10687296,
+    "output": 136296,
+    "total": 11023500,
+    "llm_minutes": 60.5,
+    "tool_minutes": 14.9
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "topic": "生成页面",
+      "steps": 27,
+      "tool_calls": 54,
+      "uncached_input": 141008,
+      "cache_read": 2718144,
+      "output": 103238,
+      "total": 2962390,
+      "llm_minutes": 41.5,
+      "wall_minutes": 44.1
+    },
+    {
+      "turn": 2,
+      "topic": "安装 gh / git，创建仓库并推送",
+      "steps": 18,
+      "tool_calls": 18,
+      "uncached_input": 15663,
+      "cache_read": 2661440,
+      "output": 12579,
+      "total": 2689682,
+      "llm_minutes": 8.9,
+      "wall_minutes": 20.1
+    },
+    {
+      "turn": 3,
+      "topic": "索引表加入提示词",
+      "steps": 4,
+      "tool_calls": 3,
+      "uncached_input": 3825,
+      "cache_read": 627456,
+      "output": 2051,
+      "total": 633332,
+      "llm_minutes": 1.3,
+      "wall_minutes": 1.4
+    },
+    {
+      "turn": 4,
+      "topic": "加入 a-long-fps",
+      "steps": 18,
+      "tool_calls": 25,
+      "uncached_input": 19745,
+      "cache_read": 3022656,
+      "output": 9230,
+      "total": 3051631,
+      "llm_minutes": 5.2,
+      "wall_minutes": 5.9
+    },
+    {
+      "turn": 5,
+      "topic": "索引表加入 token 徽章（进行中，快照）",
+      "steps": 9,
+      "tool_calls": 12,
+      "uncached_input": 19667,
+      "cache_read": 1657600,
+      "output": 9198,
+      "total": 1686465,
+      "llm_minutes": 3.5,
+      "wall_minutes": 3.9
+    }
+  ]
+}

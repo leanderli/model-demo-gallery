@@ -1,0 +1,54 @@
+{
+  "provider": "zai-coding-cn",
+  "model": "glm-5.4",
+  "source": "DSH local session log",
+  "unit": "tokens",
+  "definitions": {
+    "uncached_input": "未命中上下文缓存的输入 token",
+    "cache_read": "命中上下文缓存的输入 token",
+    "output": "模型输出 token（含思考）",
+    "total": "未缓存输入 + 缓存读取 + 输出",
+    "llm_minutes": "各步模型响应时间之和",
+    "wall_minutes": "该轮从开始到结束的实际时长"
+  },
+  "session": "session-8db3b764-9cec-4461-9823-40ea3c090ef0",
+  "generation_turn": 1,
+  "generation": {
+    "steps": 86,
+    "tool_calls": 85,
+    "retries": 1,
+    "uncached_input": 198595,
+    "cache_read": 11683584,
+    "output": 143361,
+    "total": 12025540,
+    "llm_minutes": 40.2,
+    "tool_minutes": 5.7,
+    "wall_minutes": 46.0
+  },
+  "session_totals_snapshot": {
+    "note": "单轮会话，生成即全部",
+    "turns": 1,
+    "steps": 86,
+    "tool_calls": 85,
+    "uncached_input": 198595,
+    "cache_read": 11683584,
+    "output": 143361,
+    "total": 12025540,
+    "llm_minutes": 40.2,
+    "tool_minutes": 5.7
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "topic": "生成游戏并通过完整测试",
+      "steps": 86,
+      "tool_calls": 85,
+      "uncached_input": 198595,
+      "cache_read": 11683584,
+      "output": 143361,
+      "total": 12025540,
+      "llm_minutes": 40.2,
+      "wall_minutes": 46.0
+    }
+  ]
+}
