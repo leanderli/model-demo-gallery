@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A 大道 · Desert Strike</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- ===================== HUD ===================== -->
+<div id="hud" class="hidden">
+  <canvas id="radar" width="220" height="90"></canvas>
+
+  <div id="roundInfo">
+    <span>回合 <b id="roundNum">1</b><span class="dim">/8</span></span>
+    <span class="sep">|</span>
+    <span class="enemies">敌人 <b id="enemiesLeft">0</b></span>
+    <span class="sep">|</span>
+    <span>击杀 <b id="killCount">0</b></span>
+  </div>
+
+  <div id="crosshair"><i class="h l"></i><i class="h r"></i><i class="v t"></i><i class="v b"></i><i class="dot"></i></div>
+  <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
+
+  <div id="killfeed"></div>
+
+  <div id="banner"><div id="bannerTitle"></div><div id="bannerSub"></div></div>
+
+  <div id="bottomLeft">
+    <div class="stat" id="hpBox"><span class="label">生命</span><span class="val" id="hp">100</span></div>
+    <div class="stat armor" id="armorBox"><span class="label">护甲</span><span class="val" id="armor">100</span></div>
+  </div>
+
+  <div id="bottomRight">
+    <div id="reloadHint"></div>
+    <div id="ammo"><span id="ammoMag">30</span><span class="slash">/</span><span id="ammoReserve">90</span></div>
+    <div id="weaponName">M4A4 · CT</div>
+  </div>
+
+  <div id="damageVignette"></div>
+  <div id="dmgDir"></div>
+</div>
+
+<!-- ===================== 开始界面 ===================== -->
+<div id="startScreen" class="screen">
+  <h1>A 大道</h1>
+  <p class="sub">DESERT STRIKE · 沙城突击</p>
+  <div class="card">
+    <p class="desc">你是 <b class="ct">CT</b>，独自驻守 A 大道。<b class="t">T</b> 将从长道大门一波波推进，用手中的 <b>M4A4</b> 守住 A 点，撑过 8 个回合。</p>
+    <ul class="controls">
+      <li><b>W A S D</b>移动</li>
+      <li><b>鼠标</b>瞄准 · 左键射击</li>
+      <li><b>R</b>换弹</li>
+      <li><b>Shift</b>静步（更准）</li>
+      <li><b>C / Ctrl</b>下蹲</li>
+      <li><b>空格</b>跳跃</li>
+      <li><b>Esc</b>暂停</li>
+      <li><b>左上雷达</b>显示暴露的 T</li>
+    </ul>
+    <label class="sens">灵敏度 <input id="sens" type="range" min="0.3" max="3" step="0.1" value="1"><span id="sensVal">1.0</span></label>
+    <button id="btnStart" class="btn">开始游戏</button>
+    <p class="tip">点击后锁定鼠标 · 推荐 Chrome / Edge · 爆头一击必杀</p>
+  </div>
+</div>
+
+<!-- ===================== 暂停 ===================== -->
+<div id="pauseScreen" class="screen hidden">
+  <h1 style="color:#e8e4d8;font-size:48px">已暂停</h1>
+  <p class="sub">PAUSED</p>
+  <div class="card">
+    <label class="sens">灵敏度 <input id="sens2" type="range" min="0.3" max="3" step="0.1" value="1"><span id="sensVal2">1.0</span></label>
+    <div class="btn-row">
+      <button id="btnResume" class="btn">继续</button>
+      <button id="btnRestart" class="btn secondary">重新开始</button>
+    </div>
+    <p class="tip" id="lockHint"></p>
+  </div>
+</div>
+
+<!-- ===================== 死亡 / 胜利 ===================== -->
+<div id="deathScreen" class="screen hidden">
+  <h1 id="endTitle">你阵亡了</h1>
+  <p class="sub" id="endSub">MISSION FAILED</p>
+  <div class="card">
+    <div class="stats">
+      <div><div class="n" id="stRound">1</div><div class="l">回合</div></div>
+      <div><div class="n" id="stKills">0</div><div class="l">击杀</div></div>
+      <div><div class="n" id="stHs">0</div><div class="l">爆头</div></div>
+      <div><div class="n" id="stAcc">0%</div><div class="l">命中率</div></div>
+      <div><div class="n" id="stTime">0:00</div><div class="l">存活时间</div></div>
+    </div>
+    <button id="btnAgain" class="btn">再来一局</button>
+    <p class="tip">T 用 AK47：爆头即死，身体 4 发 · 你可以用箱子跳上蓝色集装箱</p>
+  </div>
+</div>
+
+<script>
+  window.__errs = [];
+  window.addEventListener('error', (e) => window.__errs.push((e.message || e) + ' @' + (e.filename || '') + ':' + e.lineno));
+  window.addEventListener('unhandledrejection', (e) => window.__errs.push('rejection: ' + String(e.reason && e.reason.stack || e.reason)));
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
